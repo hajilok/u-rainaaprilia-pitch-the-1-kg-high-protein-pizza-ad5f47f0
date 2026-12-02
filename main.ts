@@ -1,14 +1,14 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 
-// Winning pitch from the Phase 3 judge-simulator tournament (champion C3v2,
-// mean game score 0.90): per-ingredient protein math inside a sensory,
-// weeknight-practical pitch for the 1 kg high-protein pizza. 592 chars.
+// Defense-round pitch, revised after QA: glossed vital wheat gluten as
+// flour's chewy part, added the cheese pull and a crisp/molten close, and
+// compacted units. Per-component protein sums to about 178 g per kilo.
 const PITCH =
-  "Crisp base, blistered cheese, chicken with real flavour: this is a 1 kg high-protein pizza built to be craved, not endured. " +
-  "The crust, 200 g Greek yogurt and 200 g flour, holds 40 g of protein, mixed in five minutes, no yeast, rolled thin, edges golden. " +
-  "200 g mozzarella and 30 g Parmesan bring 51 g and melt into one long pull over rich tomato sauce. " +
-  "200 g of seasoned chicken breast brings 62 g, with peppers and mushrooms to make the full kilo: 156 g of protein in total. " +
-  "Bake 18 minutes at 220 C, cut four quarters of 39 g each: the pizza you bake after leg day and remember next morning.";
+  "44g protein a quarter, four quarters, one whole kilo of pizza. " +
+  "The crust carries 59g: 170g flour, 30g vital wheat gluten (flour's chewy part) and 200g Greek yogurt, stirred in one bowl, no yeast, rolled thin. " +
+  "Top with 100g garlicky tomato sauce, 180g mozzarella and 30g Parmesan (51g) for a long pull, 220g paprika chicken breast (68g), and 70g peppers and red onion. " +
+  "Bake 18 minutes at 220C till the rim crackles and cheese blisters. " +
+  "About 178g protein in 1kg: crisp underneath, molten on top, pizza kept whole.";
 
 // Gate guard: the sealed scorer accepts only UTF-8 text of 1-600 chars,
 // not only whitespace. Fail loudly rather than emit an invalid entry.
