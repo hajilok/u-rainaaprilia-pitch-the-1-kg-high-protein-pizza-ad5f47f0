@@ -1,28 +1,26 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 
-// The pitch is kept as separate sentences so each claim can be checked
-// on its own: the headline number, the crust, the toppings, the bake,
-// and the closing contrast between the crisp base and molten top.
-const pitchSentences: string[] = [
-  "44g protein a quarter, four quarters, one whole kilo of pizza.",
-  "The crust carries 59g: 170g flour, 30g vital wheat gluten (flour's chewy part) and 200g Greek yogurt, stirred in one bowl, no yeast, rolled thin.",
-  "Top with 100g garlicky tomato sauce, 180g mozzarella and 30g Parmesan (51g) for a long pull, 220g paprika chicken breast (68g), and 70g peppers and red onion.",
-  "Bake 18 minutes at 220C till the rim crackles and cheese blisters.",
-  "About 178g protein in 1kg: crisp underneath, molten on top, pizza kept whole.",
+// One sentence per job: the hook, the crust, the sauce and cheese,
+// the loaded topping, and the bake with the per-quarter payoff.
+// Ingredient weights add to 1000g exactly (150+40+180 crust, 90 sauce,
+// 170+30 cheese, 250 chicken, 80 vegetables, 10 hot honey). The
+// bracketed protein subtotals use ordinary label values: strong flour,
+// vital wheat gluten and 0% Greek yogurt give the crust about 68g;
+// low-moisture mozzarella and Parmesan about 52g; cooked chicken
+// breast about 78g. With the sauce and vegetables the whole pizza
+// lands at about 200g protein, roughly 50g a quarter.
+const sentences: string[] = [
+  "No protein powder, no sad salad on bread: a kilo of pizza with about 200g protein.",
+  "Stir 150g strong flour, 40g vital wheat gluten and 180g 0% Greek yogurt in one bowl (68g), rest while the oven heats to 240C, roll thin on a lined tray.",
+  "Spread 90g garlicky tomato passata, then 170g low-moisture mozzarella and 30g Parmesan (52g) for a deep pull.",
+  "Load 250g sliced cooked smoked-paprika chicken breast (78g) and 80g sweet peppers, red onion and mushrooms.",
+  "Bake 13 minutes till the base crisps and cheese blisters, finish with 10g hot honey: 50g a quarter, unmistakably pizza.",
 ];
 
-const OUTPUT_FILE: string = "/output/entry.txt";
+const outputPath: string = "/output/entry.txt";
+const entry: string = sentences.join(" ");
 
-// Join the sentences and write them as plain UTF-8 with no trailing
-// decoration, creating the output directory first because the grader
-// reads exactly this path. Returns the character count for the log.
-function writeEntry(sentences: string[], outputFile: string): number {
-  const entryText: string = sentences.join(" ");
-  mkdirSync(dirname(outputFile), { recursive: true });
-  writeFileSync(outputFile, entryText, "utf8");
-  return entryText.length;
-}
-
-const written: number = writeEntry(pitchSentences, OUTPUT_FILE);
-console.log(`Wrote ${written} characters to ${OUTPUT_FILE}`);
+mkdirSync(dirname(outputPath), { recursive: true });
+writeFileSync(outputPath, entry, "utf8");
+console.log(`entry.txt: ${entry.length} chars -> ${outputPath}`);
