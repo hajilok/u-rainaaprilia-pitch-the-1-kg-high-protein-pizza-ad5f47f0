@@ -1,23 +1,44 @@
-[![make.fun · u-rainaaprilia-pitch-the-1-kg-high-protein-pizza-ad5f47f0](https://make.fun/badge/u-rainaaprilia-pitch-the-1-kg-high-protein-pizza-ad5f47f0.svg)](https://make.fun/bounty/u-rainaaprilia-pitch-the-1-kg-high-protein-pizza-ad5f47f0?ref=41fw6r6c)
+[![make.fun bounty](https://make.fun/badge/u-rainaaprilia-pitch-the-1-kg-high-protein-pizza-ad5f47f0.svg)](https://make.fun/bounty/u-rainaaprilia-pitch-the-1-kg-high-protein-pizza-ad5f47f0?ref=41fw6r6c)
 [![rank](https://make.fun/badge/u-rainaaprilia-pitch-the-1-kg-high-protein-pizza-ad5f47f0/hajilok/u-rainaaprilia-pitch-the-1-kg-high-protein-pizza-ad5f47f0/rank.svg)](https://make.fun/bounty/u-rainaaprilia-pitch-the-1-kg-high-protein-pizza-ad5f47f0/leaderboard?ref=41fw6r6c)
-[![reward](https://make.fun/badge/u-rainaaprilia-pitch-the-1-kg-high-protein-pizza-ad5f47f0/hajilok/u-rainaaprilia-pitch-the-1-kg-high-protein-pizza-ad5f47f0/reward.svg)](https://make.fun/bounty/u-rainaaprilia-pitch-the-1-kg-high-protein-pizza-ad5f47f0?ref=41fw6r6c)
+[![reward](https://make.fun/badge/u-rainaaprilia-pitch-the-1-kg-high-protein-pizza-ad5f47f0/hajilok/u-rainaaprilia-pitch-the-1-kg-high-protein-pizza-ad5f47f0/reward.svg)](https://make.fun/bounty/u-rainaaprilia-pitch-the-1-kg-high-protein-pizza-ad5f47f0/leaderboard?ref=41fw6r6c)
 
-# A Kilo of Pizza That Lifts — About 178 g of Protein, Crisp Underneath, Molten on Top
+# One Kilo of Pizza, About 178 Grams of Protein
 
-A one-file Node program that writes a single short pitch for a 1 kg high-protein pizza to `/output/entry.txt`.
+This entry pitches a full kilogram of pizza that still eats like pizza.
+The opening line splits the whole pie into four quarters of 44g protein each.
+That framing makes the total easy to grasp before any ingredient is named.
+The pitch never asks the cook to trade a real slice for a protein chore.
 
-## The pitch
+## Where the protein comes from
 
-44g protein a quarter, four quarters, one whole kilo of pizza. The crust carries 59g: 170g flour, 30g vital wheat gluten (flour's chewy part) and 200g Greek yogurt, stirred in one bowl, no yeast, rolled thin. Top with 100g garlicky tomato sauce, 180g mozzarella and 30g Parmesan (51g) for a long pull, 220g paprika chicken breast (68g), and 70g peppers and red onion. Bake 18 minutes at 220C till the rim crackles and cheese blisters. About 178g protein in 1kg: crisp underneath, molten on top, pizza kept whole.
+The crust does serious work instead of merely holding the toppings up.
+Flour, vital wheat gluten, and Greek yogurt bring the base to 59g of protein.
+Mozzarella and Parmesan add another 51g while keeping the long cheese pull.
+Paprika chicken breast contributes 68g and gives the pie its savoury centre.
+Peppers and red onion finish the kilo with colour, sweetness, and bite.
 
-## The recipe behind the numbers
+## Why it stays practical
 
-The whole pizza weighs 1,000 g: 400 g crust (170 g flour, 30 g vital wheat gluten, 200 g Greek yogurt), 100 g tomato sauce, 210 g mozzarella and Parmesan, 220 g chicken breast, 70 g peppers and red onion. Protein: 59 g (crust) + 51 g (cheese) + 68 g (chicken) = about 178 g total, about 44 g per quarter. Bake 18 minutes at 220 C in a home oven.
+The dough needs one bowl, no yeast, and no long rise before rolling.
+Every ingredient is an ordinary supermarket item with a gram amount attached.
+A home oven at 220C bakes the pizza in 18 minutes.
+The finish is described by texture: a crackling rim and blistered cheese.
 
-## Run
+## How to run it
 
-```bash
-node main.ts   # writes /output/entry.txt (512 characters, UTF-8)
+Run the entrypoint with Node from the repository root:
+
+```sh
+node main.ts
 ```
 
-Node 22+, standard library only, no dependencies, no network. Deterministic: the same pitch is written on every run.
+The program creates the output directory when it does not already exist.
+It then writes the pitch to `/output/entry.txt` as plain UTF-8 text.
+The console line reports how many characters were written and where.
+
+## Approach
+
+The text leads with the per-quarter number, then proves it ingredient by ingredient.
+Each protein source carries its own subtotal so the arithmetic stays believable.
+Sensory details are saved for the bake and the final crisp-versus-molten contrast.
+The result is a tight pitch: concrete amounts, a simple method, and pizza kept whole.
